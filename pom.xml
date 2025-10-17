@@ -53,6 +53,9 @@
 			<artifactId>spring-boot-starter-test</artifactId>
 			<scope>test</scope>
 		</dependency>
+		<!-- (Removed external Paseto and BouncyCastle dependencies to allow offline builds)
+			 Replace with a pluggable token service implementation in Java.
+		 -->
 	</dependencies>
 
 	<build>

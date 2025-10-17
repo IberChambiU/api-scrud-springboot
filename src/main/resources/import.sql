@@ -1,14 +1,14 @@
-CREATE DATABASE backend;
+CREATE DATABASE IF NOT EXISTS backend;
 
--- USE backend;
+USE backend;
 
--- CREATE TABLE docente (
---     id BIGINT AUTO_INCREMENT PRIMARY KEY,
---     nombre VARCHAR(100) NOT NULL,
---     paterno VARCHAR(100) NOT NULL,
---     materno VARCHAR(100),
---     salario DECIMAL(10, 2) NOT NULL
--- );
+CREATE TABLE docente (
+    id BIGINT AUTO_INCREMENT PRIMARY KEY,
+    nombre VARCHAR(100) NOT NULL,
+    paterno VARCHAR(100) NOT NULL,
+    materno VARCHAR(100),
+    salario DECIMAL(10, 2) NOT NULL
+);
 
 INSERT INTO docente (nombre, paterno, materno, salario) VALUES
 ('Juan', 'Pérez', 'Gómez', 4500.00),
