@@ -1,0 +1,167 @@
+{
+  "info": {
+    "_postman_id": "productos-collection-0001",
+    "name": "Productos API (api/v1)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Colección para probar endpoints de products (/api/v1/products)"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3005",
+      "type": "string"
+    },
+    {
+      "key": "productId",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Product",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test Product\",\n  \"description\": \"Producto de prueba\",\n  \"price\": 49.99,\n  \"stock\": 20\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "List Products",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Get Product by Id",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/{{productId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products","{{productId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Search Products by name",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/search?name=Test",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products","search"],
+          "query": [
+            { "key": "name", "value": "Test" }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Update Product",
+      "request": {
+        "method": "PUT",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Updated Product\",\n  \"description\": \"Actualizado\",\n  \"price\": 59.99,\n  \"stock\": 30\n}"
+        },
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/{{productId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products","{{productId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Delete Product",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/{{productId}}",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products","{{productId}}"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Activate Product",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/{{productId}}/activate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products","{{productId}}","activate"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Deactivate Product",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/{{productId}}/deactivate",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products","{{productId}}","deactivate"]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Increase Stock",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/{{productId}}/stock/increase?quantity=5",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products","{{productId}}","stock","increase"],
+          "query": [ { "key": "quantity", "value": "5" } ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Decrease Stock",
+      "request": {
+        "method": "PATCH",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/products/{{productId}}/stock/decrease?quantity=3",
+          "host": ["{{baseUrl}}"],
+          "path": ["api","v1","products","{{productId}}","stock","decrease"],
+          "query": [ { "key": "quantity", "value": "3" } ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

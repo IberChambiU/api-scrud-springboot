@@ -2,17 +2,17 @@ package com.apicrudspringboot.demo.model;
 
 import java.util.Objects;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Positive;
 
-@Entity
+/**
+ * Legacy model kept for backward compatibility. The active entity has been
+ * moved to `com.apicrudspringboot.demo.docentes.model.Docente` which is the
+ * one registered as JPA @Entity. This legacy class intentionally does NOT
+ * declare JPA annotations to avoid duplicate entity mapping.
+ */
+@Deprecated
 public class Docente {
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
     @NotBlank(message = "El nombre es obligatorio")
@@ -49,7 +49,8 @@ public class Docente {
     @Override
     public boolean equals(Object o) {
         if (this == o) return true;
-        if (!(o instanceof Docente docente)) return false;
+        if (!(o instanceof Docente)) return false;
+        Docente docente = (Docente) o;
         return Objects.equals(id, docente.id) &&
                 Objects.equals(nombre, docente.nombre) &&
                 Objects.equals(paterno, docente.paterno) &&

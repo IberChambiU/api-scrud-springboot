@@ -1,14 +1,21 @@
 package com.apicrudspringboot.demo.controller;
 
-import com.apicrudspringboot.demo.model.Docente;
-import com.apicrudspringboot.demo.service.DocenteService;
-import jakarta.validation.Valid;
-import com.apicrudspringboot.demo.security.RequirePaseto;
-import org.springframework.web.bind.annotation.*;
 import java.util.List;
 
-@RestController
-@RequestMapping("/api/docentes")
+import com.apicrudspringboot.demo.model.Docente;
+import com.apicrudspringboot.demo.service.DocenteService;
+
+import jakarta.validation.Valid;
+
+/**
+ * Legacy placeholder for the original controller. The real, active controller
+ * has been moved to the feature package `com.apicrudspringboot.demo.docentes.handler`.
+ *
+ * This class intentionally does not have @RestController or request mappings
+ * so it won't be registered by Spring. It remains in the repo to ease the
+ * migration and preserve history.
+ */
+@Deprecated
 public class DocenteController {
     private final DocenteService docenteService;
 
@@ -16,31 +23,23 @@ public class DocenteController {
         this.docenteService = docenteService;
     }
 
-    @GetMapping
     public List<Docente> getAllDocentes() {
         return docenteService.getAllDocentes();
     }
 
-    @GetMapping("/{id}")
-    public Docente getDocenteById(@PathVariable Long id) {
+    public Docente getDocenteById(Long id) {
         return docenteService.getDocenteById(id);
     }
 
-    @PostMapping
-    @RequirePaseto
-    public Docente createDocente(@Valid @RequestBody Docente newDocente) {
+    public Docente createDocente(@Valid Docente newDocente) {
         return docenteService.createDocente(newDocente);
     }
 
-    @PutMapping("/{id}")
-    @RequirePaseto
-    public Docente updateDocente(@Valid @RequestBody Docente docenteDetails, @PathVariable Long id) {
+    public Docente updateDocente(@Valid Docente docenteDetails, Long id) {
         return docenteService.updateDocente(id, docenteDetails);
     }
 
-    @DeleteMapping("/{id}")
-    @RequirePaseto
-    public void deleteDocente(@PathVariable Long id) {
+    public void deleteDocente(Long id) {
         docenteService.deleteDocente(id);
     }
 }

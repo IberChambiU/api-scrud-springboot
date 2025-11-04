@@ -1,12 +1,18 @@
 package com.apicrudspringboot.demo.service;
 
-import com.apicrudspringboot.demo.model.Docente;
-import com.apicrudspringboot.demo.repository.DocenteRepository;
-import com.apicrudspringboot.demo.exception.DocenteNotFoundException;
-import org.springframework.stereotype.Service;
 import java.util.List;
 
-@Service
+import com.apicrudspringboot.demo.exception.DocenteNotFoundException;
+import com.apicrudspringboot.demo.model.Docente;
+import com.apicrudspringboot.demo.repository.DocenteRepository;
+
+/**
+ * Legacy service kept in-place for backwards compatibility. The active service
+ * has been moved to `com.apicrudspringboot.demo.docentes.application.DocenteService`.
+ * This class intentionally is not annotated as a @Service to avoid duplicate
+ * bean registration.
+ */
+@Deprecated
 public class DocenteService {
     private final DocenteRepository repository;
 
