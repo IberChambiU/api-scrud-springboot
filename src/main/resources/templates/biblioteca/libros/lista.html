@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Gestión de Libros - Biblioteca</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <h1>Gestión de Libros</h1>
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <form th:action="@{/biblioteca/libros}" method="get" class="d-flex">
+            <input type="text" name="q" th:value="${q}" class="form-control me-2" placeholder="Buscar por título">
+            <button class="btn btn-outline-secondary" type="submit">Buscar</button>
+        </form>
+        <a th:href="@{/biblioteca/libros/nuevo}" class="btn btn-primary">Nuevo Libro</a>
+    </div>
+
+    <table class="table table-striped">
+        <thead>
+        <tr>
+            <th>ID</th>
+            <th>Título</th>
+            <th>Autor</th>
+            <th>ISBN</th>
+            <th>Disponible</th>
+            <th>Acciones</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="libro : ${libros}">
+            <td th:text="${libro.id}"></td>
+            <td th:text="${libro.titulo}"></td>
+            <td th:text="${libro.autor}"></td>
+            <td th:text="${libro.isbn}"></td>
+            <td>
+                <span th:if="${libro.disponible}" class="badge bg-success">Sí</span>
+                <span th:unless="${libro.disponible}" class="badge bg-danger">No</span>
+            </td>
+            <td>
+                <a th:href="@{/biblioteca/libros/editar/{id}(id=${libro.id})}" class="btn btn-warning btn-sm">Editar</a>
+                <a th:href="@{/biblioteca/libros/eliminar/{id}(id=${libro.id})}" class="btn btn-danger btn-sm" onclick="return confirm('¿Está seguro?')">Eliminar</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>
