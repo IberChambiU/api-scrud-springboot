@@ -1,0 +1,143 @@
+{
+  "info": {
+    "name": "Servicios - Clientes / Habitaciones / Reservas",
+    "_postman_id": "a1b2c3d4-serve-collection-0000-000000000000",
+    "description": "Colección con endpoints para probar los servicios de Clientes, Habitaciones y Reservas (API v1)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3005",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Clientes",
+      "description": "Endpoints para gestionar clientes",
+      "item": [
+        {
+          "name": "Listar clientes",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/clientes"
+          }
+        },
+        {
+          "name": "Obtener cliente por id",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{base_url}}/api/v1/clientes/1"
+          }
+        },
+        {
+          "name": "Crear cliente",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Pérez\",\n  \"email\": \"juan@example.com\",\n  \"telefono\": \"123456789\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/clientes"
+          }
+        },
+        {
+          "name": "Actualizar cliente",
+          "request": {
+            "method": "PUT",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan Actualizado\",\n  \"email\": \"juan.actualizado@example.com\",\n  \"telefono\": \"987654321\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/clientes/1"
+          }
+        },
+        {
+          "name": "Eliminar cliente",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": "{{base_url}}/api/v1/clientes/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Habitaciones",
+      "description": "Endpoints para gestionar habitaciones",
+      "item": [
+        {
+          "name": "Listar habitaciones",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/v1/habitaciones" }
+        },
+        {
+          "name": "Listar habitaciones disponibles",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/v1/habitaciones/disponibles" }
+        },
+        {
+          "name": "Obtener habitacion por id",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/v1/habitaciones/1" }
+        },
+        {
+          "name": "Crear habitacion",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"numero\": \"101\",\n  \"tipo\": \"INDIVIDUAL\",\n  \"precioPorNoche\": 100.0,\n  \"disponible\": true\n}"
+            },
+            "url": "{{base_url}}/api/v1/habitaciones"
+          }
+        },
+        {
+          "name": "Actualizar disponibilidad",
+          "request": {
+            "method": "PUT",
+            "header": [],
+            "url": "{{base_url}}/api/v1/habitaciones/1/disponibilidad?disponible=true"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reservas",
+      "description": "Endpoints para gestionar reservas",
+      "item": [
+        {
+          "name": "Listar reservas",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/v1/reservas" }
+        },
+        {
+          "name": "Obtener reserva por id",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/v1/reservas/1" }
+        },
+        {
+          "name": "Crear reserva",
+          "request": {
+            "method": "POST",
+            "header": [ { "key": "Content-Type", "value": "application/json" } ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"clienteId\": 1,\n  \"habitacionId\": 1,\n  \"fechaCheckIn\": \"2025-11-10\",\n  \"fechaCheckOut\": \"2025-11-12\"\n}"
+            },
+            "url": "{{base_url}}/api/v1/reservas"
+          }
+        },
+        {
+          "name": "Listar reservas por cliente",
+          "request": { "method": "GET", "header": [], "url": "{{base_url}}/api/v1/reservas/cliente/1" }
+        }
+      ]
+    }
+  ]
+}
